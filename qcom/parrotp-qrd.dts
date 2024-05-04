@@ -3,7 +3,7 @@
 #include "parrotp.dtsi"
 #include "parrot-wcn3990.dtsi"
 #include "parrotp-qrd.dtsi"
-#include "parrot-qrd-pm7250b.dtsi"
+#include "parrot-qrd-pm8350b.dtsi"
 
 / {
 	model = "Qualcomm Technologies, Inc. ParrotP QRD";
