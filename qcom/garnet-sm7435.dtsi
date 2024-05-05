@@ -6,6 +6,50 @@
 #include "xiaomi-sm7435-common.dtsi"
 #include "parrot-qrd-pm8350b.dtsi"
 
+&qupv3_se2_i2c {
+	aw882xx_smartpa@34 {
+		aw-cali-mode = "aw_none";
+		compatible = "awinic,aw882xx_smartpa";
+		dc-flag = <0x0>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <0x6B 0x2008>;
+        pinctrl-0 = <&aw882xx_irq_active_top>;
+		pinctrl-names = "default";
+		reg = <0x34>;
+		reset-gpio = <&tlmm 0x2B 0x0>;
+		sound-channel = <0x0>;
+		spksw-gpio = <&tlmm 0x6A 0x0>;
+		status = "ok";
+		sync-flag = <0x1>;
+    };
+
+	aw882xx_smartpa@35 {
+		aw-cali-mode = "aw_none";
+		compatible = "awinic,aw882xx_smartpa";
+		dc-flag = <0x0>;
+		irq-gpio = <&tlmm 0x30 0x2008>;
+		reg = <0x35>;
+		reset-gpio = <&tlmm 0x22 0x0>;
+		sound-channel = <0x1>;
+		status = "ok";
+		sync-flag = <0x1>;
+    };
+
+	fs16xx@38 {
+		compatible = "foursemi,fs16xx";
+		fsm,rst-gpio = <&tlmm 0x2B 0x0>;
+		reg = <0x38>;
+		status = "ok";
+    };
+
+	fs16xx@39 {
+		compatible = "foursemi,fs16xx";
+		fsm,rst-gpio = <&tlmm 0x22 0x0>;
+		reg = <0x39>;
+		status = "ok";
+    };
+};
+
 &qupv3_se0_spi {
 	status = "ok";
 	ir-spi@0 {
