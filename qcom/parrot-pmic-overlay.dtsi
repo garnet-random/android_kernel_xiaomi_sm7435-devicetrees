@@ -47,70 +47,6 @@
 	};
 };
 
-&pmk8350_vadc {
-	pinctrl-names = "default";
-	pinctrl-0 = <&quiet_therm_default>;
-
-	/delete-node/ pm8350_ref_gnd;
-	/delete-node/ pm8350_vref_1p25;
-	/delete-node/ pm8350_die_temp;
-	/delete-node/ pm8350_vph_pwr;
-
-	/delete-node/ pm8350b_ref_gnd;
-	/delete-node/ pm8350b_vref_1p25;
-	/delete-node/ pm8350b_die_temp;
-	/delete-node/ pm8350b_vph_pwr;
-	/delete-node/ pm8350b_vbat_sns;
-
-	/delete-node/ pmr735b_ref_gnd;
-	/delete-node/ pmr735b_vref_1p25;
-	/delete-node/ pmr735b_die_temp;
-
-	/* PM6450 Channel nodes */
-	pm6450_ref_gnd {
-		reg = <PM6450_ADC7_REF_GND>;
-		label = "pm6450_ref_gnd";
-		qcom,pre-scaling = <1 1>;
-	};
-
-	pm6450_vref_1p25 {
-		reg = <PM6450_ADC7_1P25VREF>;
-		label = "pm6450_vref_1p25";
-		qcom,pre-scaling = <1 1>;
-	};
-
-	pm6450_die_temp {
-		reg = <PM6450_ADC7_DIE_TEMP>;
-		label = "pm6450_die_temp";
-		qcom,pre-scaling = <1 1>;
-	};
-
-	pm6450_quiet_therm {
-		reg = <PM6450_ADC7_AMUX1_GPIO2_100K_PU>;
-		label = "pm6450_quiet_therm";
-		qcom,ratiometric;
-		qcom,hw-settle-time = <200>;
-		qcom,pre-scaling = <1 1>;
-	};
-};
-
-&pmk8350_adc_tm {
-	io-channels = <&pmk8350_vadc PMK8350_ADC7_AMUX_THM1_100K_PU>,
-			<&pmk8350_vadc PM6450_ADC7_AMUX1_GPIO2_100K_PU>;
-
-	pmk8350_xo_therm {
-		reg = <PMK8350_ADC7_AMUX_THM1_100K_PU>;
-		qcom,ratiometric;
-		qcom,hw-settle-time = <200>;
-	};
-
-	pm6450_quiet_therm {
-		reg = <PM6450_ADC7_AMUX1_GPIO2_100K_PU>;
-		qcom,ratiometric;
-		qcom,hw-settle-time = <200>;
-	};
-};
-
 &pmk8350_sdam_23 {
 	adc_scaling: scaling@bf {
 		reg = <0xbf 0x1>;
@@ -133,13 +69,6 @@
 			input-enable;
 			bias-pull-up;
 			power-source = <0>;
-		};
-	};
-
-	quiet_therm {
-		quiet_therm_default: quiet_therm_default {
-			pins = "gpio2";
-			bias-high-impedance;
 		};
 	};
 
