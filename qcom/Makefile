@@ -419,7 +419,8 @@ dtbo-$(CONFIG_ARCH_PARROT) += parrot-rumi-overlay.dtbo \
 	parrot-qrd-wcn6750-overlay.dtbo \
 	parrot-qrd-wcn6750-4gb-overlay.dtbo \
 	parrot-qrd-nopmi-overlay.dtbo	\
-	parrot-qrd-pm8350b-overlay.dtbo
+	parrot-qrd-pm8350b-overlay.dtbo \
+	garnet-sm7435-pm8350b-overlay.dtbo
 
 parrot-rumi-overlay.dtbo-base := parrot.dtb
 parrot-atp-overlay.dtbo-base := parrot.dtb parrotp.dtb
@@ -441,6 +442,8 @@ parrot-qrd-wcn6750-overlay.dtbo-base := parrot.dtb parrotp.dtb
 parrot-qrd-wcn6750-4gb-overlay.dtbo-base := parrot-4gb.dtb
 parrot-qrd-nopmi-overlay.dtbo-base := parrot.dtb parrotp.dtb
 parrot-qrd-pm8350b-overlay.dtbo-base := parrot.dtb parrotp.dtb
+garnet-sm7435-pm8350b-overlay.dtbo-base := parrot.dtb parrotp.dtb
+
 else
 dtb-$(CONFIG_ARCH_PARROT) += parrot-rumi.dtb \
 	parrot-atp.dtb \
